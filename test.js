@@ -1,0 +1,11 @@
+const {rules,verdict,SAMPLE}=require('./app.js');
+const sc=t=>rules(t).reduce((a,f)=>a+f.w,0);
+const assert=require('assert');
+assert(sc(SAMPLE)>=5,'sample should be high');
+assert.strictEqual(sc('Hi, lunch at 1pm tomorrow? Bring the notes.'),0);
+assert(sc('You have won a prize! Pay a processing fee of Rs 500 to claim your reward')>=4);
+assert(sc('Your parcel is held by customs, a warrant will be issued. Pay a fine today')>=3);
+assert(sc('Your OTP is 123456. Do not share it with anyone.')<5,'genuine OTP notice should not be high');
+assert(rules('see http://bit.ly/abc').length===1);
+assert(rules('visit https://www.amazon.in/orders').length===0);
+console.log('all tests passed');
