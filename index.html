@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeRead: check a suspicious message</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>SafeRead</h1>
+<p class="sub">Paste a message you are unsure about. SafeRead points out warning signs and tells you what to do. It runs in your browser. Nothing is sent anywhere.</p>
+<label for="msg">Message text</label>
+<textarea id="msg" rows="8" placeholder="Paste an SMS, WhatsApp message or email here"></textarea>
+<div class="row"><button id="go">Check message</button><button id="ex" class="alt">Load a sample scam</button><button id="clr" class="alt">Clear</button></div>
+<section id="out" aria-live="polite" hidden>
+<h2 id="level"></h2>
+<ul id="flags"></ul>
+<h3>What to do</h3>
+<ul id="todo"></ul>
+</section>
+<p class="lim"><strong>Limits.</strong> This is a rule-based checker with a short list of common patterns (urgency, OTP or PIN requests, payment demands, prize and KYC lures, link shorteners, look-alike links). It can miss new scams and can flag honest messages. A low score does not mean a message is safe. When in doubt, contact the company using a number from its official website.</p>
+</main><script src="app.js"></script></body></html>
